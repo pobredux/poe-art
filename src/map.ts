@@ -27,6 +27,7 @@ interface Row {
 
 interface Overrides {
   bases?: Record<string, string>;
+  skills?: Record<string, string>;
 }
 
 interface BuffVisualSource {
@@ -135,6 +136,11 @@ export async function buildMap(
     const image = dds && (await art(dds));
     if (!image) throw new Error(`${game}: override "${name}" names ${id}, which has no exported art`);
     bases.set(name, image);
+  }
+  for (const [name, dds] of Object.entries(overrides.skills ?? {})) {
+    const image = await art(dds);
+    if (!image) throw new Error(`${game}: skill override "${name}" names ${dds}, which was not exported`);
+    skills.set(name, image);
   }
   for (const record of [bases, uniques]) {
     for (const [name, image] of [...record]) {

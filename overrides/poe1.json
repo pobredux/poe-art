@@ -2,5 +2,8 @@
   "bases": {
     "Energy Blade One Handed": "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/StormBladeOneHand",
     "Energy Blade Two Handed": "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/StormBladeTwoHand"
+  },
+  "skills": {
+    "On Kill Monster Explosion": "Art/2DArt/SkillIcons/4k/iconcorpseexplosion.dds"
   }
 }

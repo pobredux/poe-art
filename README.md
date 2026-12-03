@@ -36,7 +36,8 @@ Look a unique up in `uniques` first and fall back to its base type in `bases`. R
 bases, gems, runes and soul cores are all in `bases`. Names with accents are also listed without them, so
 "Maelström Staff" is found as "Maelstrom Staff". `overrides/<game>.json` adds names the game does not use,
 such as PoB's "Energy Blade One Handed" and "Energy Blade Two Handed", by pointing them at a base item's
-metadata ID.
+metadata ID. Its `skills` section names icons for skills that have no gem, such as PoB's "Thorns" and "On Kill
+Monster Explosion", by pointing them at a game art file the export already contains.
 
 `sockets` has the item socket art: `red`, `green`, `blue`, `white` and `link` in both games, `abyss` in PoE1,
 and `empty`, `rune` and `soulCore` augment sockets in PoE2. `src/config.ts` lists the UI sprites they come

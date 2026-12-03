@@ -50,12 +50,14 @@ test("PoE1 skill variants map to their shared base gem art", async () => {
   await Bun.write(path.join(dir, "Art/2DArt/SkillIcons/Discipline.webp"), "discipline skill art");
   await Bun.write(path.join(dir, "Art/StormBladeOneHand.webp"), "one handed energy blade art");
   await Bun.write(path.join(dir, "Art/StormBladeTwoHand.webp"), "two handed energy blade art");
+  await Bun.write(path.join(dir, "Art/2DArt/SkillIcons/4k/iconcorpseexplosion.webp"), "corpse explosion art");
 
   const { map } = await buildMap("poe1", "test", dir, {});
 
   expect(map.bases["Summon Stone Golem of Safeguarding"]).toBe("Art/2DItems/Gems/RockGolem.webp");
   expect(map.skills["Summon Stone Golem of Safeguarding"]).toBe("Art/2DArt/SkillIcons/RockGolemSummon.webp");
   expect(map.skills.Discipline).toBe("Art/2DArt/SkillIcons/Discipline.webp");
+  expect(map.skills["On Kill Monster Explosion"]).toBe("Art/2DArt/SkillIcons/4k/iconcorpseexplosion.webp");
 });
 
 test("buff definitions and unlinked visuals map to exported status art", async () => {
@@ -112,6 +114,7 @@ test("buff definitions and unlinked visuals map to exported status art", async (
   for (const file of [
     "Art/StormBladeOneHand.webp",
     "Art/StormBladeTwoHand.webp",
+    "Art/2DArt/SkillIcons/4k/iconcorpseexplosion.webp",
     "Art/2DArt/BuffIcons/template-fire.webp",
     "Art/2DArt/BuffIcons/buffonfire.webp",
     "Art/2DArt/BuffIcons/rage.webp",
@@ -175,6 +178,7 @@ test("a buff whose id matches its name owns that name", async () => {
     "Art/2DArt/BuffIcons/Divinity.webp",
     "Art/2DArt/BuffIcons/BossBlessing.webp",
     "Art/2DArt/BuffIcons/SanctumTimeFrozen.webp",
+    "Art/2DArt/BuffIcons/thorns.webp",
   ]) {
     await Bun.write(path.join(dir, file), file);
   }
@@ -184,4 +188,5 @@ test("a buff whose id matches its name owns that name", async () => {
   expect(map.buffNames.Divinity).toBe("Art/2DArt/BuffIcons/Divinity.webp");
   expect(map.buffNames.Frozen).toBeUndefined();
   expect(map.buffs.Sanctum_frozen).toBe("Art/2DArt/BuffIcons/SanctumTimeFrozen.webp");
+  expect(map.skills.Thorns).toBe("Art/2DArt/BuffIcons/thorns.webp");
 });
