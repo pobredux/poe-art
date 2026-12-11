@@ -168,8 +168,10 @@ test("a buff whose id matches its name owns that name", async () => {
       visual_identity: { dds_file: "Art/StormBladeTwoHand.dds" },
     },
   };
+  const renamed = ["Pledge of Absolution", "Horns of Brynden", "Molten Tenet", "The Biting Gale", "Vow of Naoma"];
+  const uniques = renamed.map((name) => ({ name, visual_identity: { dds_file: `Art/Uniques/${name}.dds` } }));
   await Bun.write(path.join(dir, "base_items.min.json"), JSON.stringify(bases));
-  await Bun.write(path.join(dir, "uniques.min.json"), "[]");
+  await Bun.write(path.join(dir, "uniques.min.json"), JSON.stringify(uniques));
   await Bun.write(path.join(dir, "skill_gems.min.json"), "{}");
   await Bun.write(path.join(dir, "buff_visuals.min.json"), JSON.stringify(visuals));
   for (const file of [
@@ -179,11 +181,14 @@ test("a buff whose id matches its name owns that name", async () => {
     "Art/2DArt/BuffIcons/BossBlessing.webp",
     "Art/2DArt/BuffIcons/SanctumTimeFrozen.webp",
     "Art/2DArt/BuffIcons/thorns.webp",
+    ...renamed.map((name) => `Art/Uniques/${name}.webp`),
   ]) {
     await Bun.write(path.join(dir, file), file);
   }
 
   const { map } = await buildMap("poe2", "test", dir, {});
+
+  expect(map.uniques.Kingsguard).toBe("Art/Uniques/The Biting Gale.webp");
 
   expect(map.buffNames.Divinity).toBe("Art/2DArt/BuffIcons/Divinity.webp");
   expect(map.buffNames.Frozen).toBeUndefined();

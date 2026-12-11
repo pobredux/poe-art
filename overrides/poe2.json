@@ -5,5 +5,12 @@
   },
   "skills": {
     "Thorns": "Art/2DArt/BuffIcons/thorns.dds"
+  },
+  "uniques": {
+    "Aerisvane's Wings": "Pledge of Absolution",
+    "Horns of Bynden": "Horns of Brynden",
+    "Infernoclasp": "Molten Tenet",
+    "Kingsguard": "The Biting Gale",
+    "The Dancing Mirage": "Vow of Naoma"
   }
 }
